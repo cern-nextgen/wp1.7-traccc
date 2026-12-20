@@ -7,6 +7,7 @@
 #include <boost/fiber/mutex.hpp>
 
 // System include(s).
+#include <atomic>
 #include <thread>
 #include <vector>
 
@@ -43,5 +44,7 @@ class fiber_pool {
                                    /// workers' main fibers
     boost::fibers::condition_variable
         m_cv;  /// Condition variable for destruction of workers' main fibers
+    std::atomic_flag m_shutdown_flag =
+        ATOMIC_FLAG_INIT;  /// Flag for shutting down the pool
 };
 }  // namespace traccc
